@@ -1,0 +1,13 @@
+{
+  "name": "engenheiro-software",
+  "version": "0.2.0",
+  "description": "Engenheiro de software especialista para qualquer repositório: regras de engenharia injetadas em toda sessão, 40 skills (SOLID, clean code, design patterns, DDD, TDD, TypeScript com Node/Bun, Oracle, APIs, infra, UI/UX), 44 agentes (especialistas, documentação e testes) e os comandos /documentar, /testar e /ui-ux.",
+  "author": {
+    "name": "PedroWC",
+    "url": "https://github.com/PedroWC"
+  },
+  "homepage": "https://github.com/PedroWC/engenheiro-software",
+  "repository": "https://github.com/PedroWC/engenheiro-software",
+  "license": "MIT",
+  "keywords": ["clean-code", "solid", "design-patterns", "ddd", "tdd", "oop", "typescript", "nodejs", "bun", "oracle", "testes", "documentacao", "ui-ux", "devops", "aws"]
+}
