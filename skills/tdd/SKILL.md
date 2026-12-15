@@ -73,4 +73,4 @@ Resumos e paráfrases; consulte os livros para os exemplos completos. As obras t
 - *Testes Automatizados de Software: Um Guia Prático* (Casa do Código).
 - Martin Fowler, *Refatoração*, cap. 4 ("Escrevendo testes").
 
-Skills relacionadas: `refatoracao`, `revisao-de-codigo`, `arquitetura-ddd`.
+Skills relacionadas: `refatoracao`, `revisao-de-codigo`, `arquitetura-ddd`, `praticas-xp`.

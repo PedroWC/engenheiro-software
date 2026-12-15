@@ -63,6 +63,8 @@ Se o renderizador alvo não suportar `C4Context`/`C4Container`, use `flowchart` 
 - Todo elemento do diagrama precisa de tecnologia e responsabilidade.
 - Toda seta tem verbo e protocolo.
 - Aponte decisões que merecem ADR e que ainda não têm uma; a conversa principal pode acionar o `doc-adr`.
+- Tabelas de stack, padrões de projeto e módulos listam **o que existe no código**. Antes de escrever uma linha, confirme com grep que a biblioteca está no `package.json` e que a classe ou interface existe. O que é intenção vai com o rótulo **(planejado)** e o gatilho (ex.: "Strategy de parser: hoje só o genérico; leitores por banco quando houver faturas de exemplo").
+- Ao atualizar um documento existente, procure linhas que citam o que não existe mais e remova ou marque, dizendo na resposta final o que mudou.
 
 
 ## Regras comuns a todos os agentes doc-*

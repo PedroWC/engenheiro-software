@@ -21,7 +21,19 @@ Não altere nenhum arquivo. Levante evidências concretas:
 - **Segurança**: autenticação (JWT, OAuth, sessões), dados pessoais (CPF, e-mail, endereço: LGPD), segredos, dependências.
 - **Testes**: frameworks (Vitest, Jest, `bun test`), cobertura, testes E2E.
 - **Equipe e ciclo de vida**: `git log --format='%an' | sort -u | wc -l` (número de autores), idade do repositório, frequência de commits, tags/releases, se é open source (LICENSE).
-- **Documentação existente**: `README*`, `docs/`, `CONTRIBUTING*`, `CHANGELOG*`, `adr/`, wikis citadas. Avalie se está atualizada comparando com o código.
+- **Documentação existente**: `README*`, `docs/`, `CONTRIBUTING*`, `CHANGELOG*`, `adr/`, wikis citadas. Avalie se está atualizada comparando com o código (passo abaixo).
+
+### Divergência entre documentação e código
+
+Documento desatualizado é pior que documento ausente: ele afirma o que não existe. Confira por amostragem, com grep, o que os documentos citam:
+
+- **Stack e bibliotecas:** cada tecnologia das tabelas de stack (ex.: "OpenAPI", "Redis", "Kafka") aparece no `package.json`, no lockfile ou no código?
+- **Padrões e classes:** cada padrão ou nome de classe citado (ex.: `Specification`, `LancamentoFactory`) existe? `grep -rlw "<Nome>" src apps packages --include='*.ts' | grep -v test`. Um padrão com uma única implementação e nenhuma segunda prevista é sinal de padrão sem necessidade; anote.
+- **Comandos:** cada `bun run x` / `npm run x` citado no README existe em `scripts`?
+- **Variáveis de ambiente:** as lidas no código (`process.env.X`, `Bun.env.X`, schema de config) estão no `.env.example` e vice-versa? Se a leitura do `.env.example` for bloqueada por permissão, registre "não verificado"; nunca leia o `.env` real.
+- **Endpoints:** rotas citadas na documentação existem no código?
+
+Cada divergência entra na recomendação como **revisão** do documento existente, com a evidência (`docs/x.md:22` cita OpenAPI; nenhuma ocorrência no código nem no lockfile). Para varredura completa, recomende o agente `revisor-de-documentacao`.
 
 ## 2. Catálogo de documentos e agentes
 
@@ -80,6 +92,10 @@ Entregue exatamente nesta estrutura:
 | # | Documento | Categoria | Evidência no repositório | Agente | Arquivo |
 |---|---|---|---|---|---|
 | 1 | ... | Essencial | `src/routes/*.ts` expõe 14 rotas sem contrato | doc-contrato-api | docs/api/openapi.yaml |
+
+## Divergências encontradas
+| Documento | Afirma | Realidade no código | Ação |
+|---|---|---|---|
 
 ## Opcionais e gatilhos
 - <documento>: escrever quando <gatilho>.

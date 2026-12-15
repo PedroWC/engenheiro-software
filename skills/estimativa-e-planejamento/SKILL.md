@@ -118,4 +118,4 @@ Resumos e paráfrases; consulte os livros para os exemplos completos. As obras t
 - *Métricas ágeis: Obtenha melhores resultados em sua equipe* (Casa do Código). Cap. 2 (WIP), 3 (lead time e cycle time), 4 (throughput), 5 (CFD), 6 (burnup, cenários e Monte Carlo).
 - *Agile: Desenvolvimento de Software com Entregas Frequentes e Foco no Valor de Negócio* (Casa do Código).
 
-Skills relacionadas: `ci-cd`, `wireframe-e-prototipo`, `tdd`.
+Skills relacionadas: `ci-cd`, `wireframe-e-prototipo`, `tdd`, `praticas-xp`.

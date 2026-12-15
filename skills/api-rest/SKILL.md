@@ -74,4 +74,4 @@ Resumos com palavras próprias. As obras têm direitos autorais e não devem ser
 - *OAuth 2.0: Proteja suas aplicações com o Spring Security OAuth2* (Casa do Código). Papéis, fluxos de concessão e tokens; os conceitos valem para qualquer stack.
 - *Desconstruindo a Web* (Casa do Código). HTTP, cabeçalhos, cache e o caminho de uma requisição.
 
-Skills e agentes relacionados: `typescript-node`, `redes-e-http`, `bdd`, agentes `doc-contrato-api` e `teste-contrato`.
+Skills e agentes relacionados: `autenticacao-e-autorizacao`, `integracao-e-mensageria`, `typescript-node`, `redes-e-http`, `bdd`, agentes `doc-contrato-api` e `teste-contrato`.

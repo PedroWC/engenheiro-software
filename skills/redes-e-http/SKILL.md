@@ -58,4 +58,4 @@ Resumos com palavras próprias. As obras têm direitos autorais e não devem ser
 - Behrouz A. Forouzan, *Comunicação de Dados e Redes de Computadores* (McGraw-Hill). Modelos de camadas, endereçamento IP, TCP e UDP, controle de congestionamento, DNS e protocolos de aplicação.
 - *Desconstruindo a Web: As tecnologias por trás de uma requisição* (Casa do Código). O caminho de uma requisição do navegador ao servidor: DNS, TCP, TLS, HTTP, cache e proxies.
 
-Skills relacionadas: `api-rest`, `typescript-node`, `algoritmos-e-complexidade`.
+Skills relacionadas: `api-rest`, `typescript-node`, `algoritmos-e-complexidade`, `tempo-real`.

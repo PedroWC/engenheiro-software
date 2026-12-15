@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Plugin do Claude Code que orienta o desenvolvimento por regras e padrões de engenharia de software.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "engenheiro-software",
       "source": "./",
-      "description": "Regras de engenharia, 40 skills, 44 agentes e os comandos /documentar, /testar e /ui-ux.",
-      "version": "0.2.0",
+      "description": "Regras de engenharia, 44 skills, 47 agentes e os comandos /documentar, /testar, /ui-ux, /design-sprint e /auditar-repositorio.",
+      "version": "0.3.0",
       "category": "development"
     }
   ]

@@ -50,8 +50,20 @@ jobs:
       - run: bunx tsc --noEmit
       - run: bun run lint
       - run: bun test --coverage
+  seguranca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # histórico inteiro para a busca de segredos
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun audit --audit-level=high   # ou npm audit --omit=dev --audit-level=high
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   imagem:
-    needs: commit
+    needs: [commit, seguranca]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -94,6 +106,8 @@ No Jenkins, o equivalente é um `Jenkinsfile` declarativo versionado junto do c�
 - [ ] Artefato gerado uma vez, identificado pelo commit, promovido entre ambientes
 - [ ] Estágio de commit abaixo de 10 minutos
 - [ ] Segredos vindos do cofre do provedor de CI, nunca do repositório nem do log
+- [ ] Auditoria de dependências com corte (`--audit-level=high`) e varredura de segredos no histórico (gitleaks) em todo PR
+- [ ] Mudanças entram por PR com a CI verde; releases marcadas com tag e CHANGELOG
 - [ ] Migrações de banco automatizadas e compatíveis com a versão anterior
 - [ ] Deploy e rollback com um comando, testados de verdade
 - [ ] Estratégia de release definida (blue-green, canário ou flag) para mudanças de risco

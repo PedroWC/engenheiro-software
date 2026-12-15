@@ -55,11 +55,17 @@ conversa) têm precedência sobre estas.
 - Infraestrutura como código. Nada é configurado à mão no servidor. *(DevOps na Prática)*
 - Construa o artefato uma vez e promova o mesmo artefato entre ambientes. *(Entrega Contínua)*
 - Todo deploy tem caminho de volta. *(Entrega Contínua)*
+- Mudança entra por branch e PR com a CI verde; cada marco entregue ganha tag e entrada no CHANGELOG. *(Controlando Versões com Git e GitHub, Entrega Contínua)*
+
+## Documentação
+
+- A documentação descreve o que o código faz hoje. O que ainda não existe aparece marcado como planejado; o que saiu do código sai do documento. Padrão, biblioteca, endpoint ou comando citado precisa existir no repositório. *(O Programador Pragmático)*
 
 ## Segurança e nuvem
 
 - Na nuvem, menor privilégio sempre. *(AWS Certified Security Specialty)*
 - Nenhum segredo no código, na imagem, no log ou no histórico do git. *(AWS Certified Security Specialty)*
+- Dependências auditadas na CI (`bun audit`, `npm audit`). Vulnerabilidade alta ou crítica bloqueia o merge, salvo quando comprovadamente inalcançável e com o motivo registrado. *(Entrega Contínua)*
 - Autorização no servidor, verificada para cada recurso acessado. *(OAuth 2.0)*
 - Dados pessoais no mínimo necessário e mascarados em log (LGPD).
 

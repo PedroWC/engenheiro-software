@@ -87,4 +87,4 @@ Consulte o capítulo citado para a mecânica completa e os exemplos. Os resumos 
 - Robert C. Martin, *Código Limpo* (escaneado). Nomes, funções e comentários.
 - Erich Gamma et al., *Padrões de Projetos* (GoF). Destinos de refatoração como Strategy, State, Decorator.
 
-Skills relacionadas: `revisao-de-codigo`, `tdd`, `arquitetura-ddd`.
+Skills relacionadas: `revisao-de-codigo`, `tdd`, `arquitetura-ddd`, agente `mapeador-de-divida-tecnica`.

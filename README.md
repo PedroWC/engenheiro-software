@@ -37,9 +37,9 @@ Para testar localmente a partir de um clone: `claude --plugin-dir /caminho/do/cl
 
 O hook `SessionStart` (`hooks/hooks.json`) injeta o conteúdo de
 [`regras/regras.md`](regras/regras.md) no contexto ao iniciar, retomar, limpar
-ou compactar a sessão. Não precisa copiar nada para o repositório. São 41 regras
+ou compactar a sessão. Não precisa copiar nada para o repositório. São 44 regras
 curtas, agrupadas por tema (código, TypeScript, arquitetura, Oracle, testes,
-desempenho, entrega, segurança, APIs, produto e time), cada uma com o livro de
+desempenho, entrega, documentação, segurança, APIs, produto e time), cada uma com o livro de
 origem.
 
 Para desligar as regras e manter o resto, desabilite o plugin naquele projeto
@@ -52,9 +52,9 @@ ou sobrescreva a regra no `CLAUDE.md` do projeto, que tem precedência.
 .claude-plugin/marketplace.json marketplace (este repositório)
 regras/regras.md                regras injetadas pelo hook
 hooks/hooks.json                hook SessionStart
-skills/<nome>/SKILL.md          40 skills
-agents/<nome>.md                44 agentes
-commands/<nome>.md              /documentar, /testar, /ui-ux
+skills/<nome>/SKILL.md          44 skills
+agents/<nome>.md                47 agentes
+commands/<nome>.md              /documentar, /testar, /ui-ux, /design-sprint, /auditar-repositorio
 ```
 
 ## Comandos
@@ -64,6 +64,8 @@ commands/<nome>.md              /documentar, /testar, /ui-ux
 | `/documentar [alvo ou lista]` | O `doc-seletor` propõe quais documentos escrever. Depois da sua aprovação, cada um é delegado ao agente `doc-*`. Aceita lista direta: `/documentar readme, adr, openapi`. |
 | `/testar [alvo ou lista]` | O `teste-seletor` propõe os tipos de teste e os pré-requisitos. Depois da aprovação, delega a cada `teste-*` e roda a suíte depois de cada um. Aceita lista direta: `/testar unitario src/dominio`. |
 | `/ui-ux [criar\|revisar\|acessibilidade\|design-system\|pesquisar] <alvo>` | Fluxo de UI/UX. No modo `criar`: proto-persona → tokens → designer (com aprovação da direção) → revisão heurística e de acessibilidade → plano de teste com usuários. |
+| `/design-sprint [etapa] <desafio>` | Design sprint em cinco etapas (mapear, esboçar, decidir, prototipar, testar) com `analista-de-produto`, `designer-de-interface` e `pesquisador-ux`. Para e espera sua decisão depois do mapa e na escolha da solução. Resultado em `docs/sprint/`. |
+| `/auditar-repositorio [caminho] [--rapido]` | Auditoria de portfólio somente leitura: roda instalação, lint, build, testes e auditoria de dependências, aciona `revisor-de-seguranca` e `revisor-de-documentacao` em paralelo e entrega nota, tabela de conformidade, achados críticos e plano de ação com o agente responsável por cada item. |
 
 ## Skills
 
@@ -75,11 +77,11 @@ TypeScript com Node/Bun e Oracle, com checklist de revisão e referências em
 |---|---|
 | Qualidade e arquitetura | `revisao-de-codigo`, `refatoracao`, `arquitetura-ddd`, `tdd`, `bdd`, `design-patterns`, `codigo-legado`, `dsl` |
 | Linguagem e dados | `typescript-node`, `modelagem-oracle`, `nosql`, `algoritmos-e-complexidade`, `regex`, `dados-e-estatistica` |
-| APIs e redes | `api-rest`, `redes-e-http` |
+| APIs, integração e redes | `api-rest`, `integracao-e-mensageria`, `autenticacao-e-autorizacao`, `tempo-real`, `redes-e-http` |
 | Entrega e infra | `git-fluxo`, `ci-cd`, `containers`, `linux-servidor`, `aws-arquitetura`, `aws-seguranca`, `azure` |
 | Front-end e UI | `arquitetura-css`, `layout-e-grid`, `tipografia-e-cor`, `design-responsivo`, `componentes-de-interface`, `design-system-tokens`, `microinteracoes-e-animacao`, `pwa-e-performance-percebida`, `acessibilidade-web`, `seo`, `mobile-android` |
 | UX | `heuristicas-de-usabilidade`, `pesquisa-com-usuario`, `wireframe-e-prototipo`, `formularios-e-microtextos` |
-| Planejamento | `estimativa-e-planejamento` |
+| Planejamento e time | `estimativa-e-planejamento`, `praticas-xp` |
 
 As skills são acionadas pela descrição. Não é preciso chamá-las pelo nome.
 
@@ -96,7 +98,8 @@ faturamento") ou use os comandos acima.
 | `especialista-legado` | Mapeia, cria costuras, escreve testes de caracterização e só então muda o código | Sim |
 | `devops` | Dockerfile, compose, CI/CD, Kubernetes, deploy com rollback | Sim (sem deploy real) |
 | `arquiteto-aws` | Infra AWS pelos pilares Well-Architected, com custo e DR | Não |
-| `revisor-de-seguranca` | Autenticação, autorização (IDOR), injeção, segredos, IAM, LGPD | Não |
+| `revisor-de-seguranca` | Autenticação, autorização (IDOR), injeção, segredos no histórico, dependências com análise de alcance, IAM, LGPD | Não |
+| `revisor-de-documentacao` | Cruza README, `docs/`, ADRs e `.env.example` com o código: o que é prometido e não existe, e o que existe e não está documentado | Não |
 | `otimizador-de-performance` | Mede, acha o gargalo, corrige e mede de novo | Sim |
 | `designer-de-api` | Contrato OpenAPI 3.1 antes da implementação; revisa breaking changes | Só o contrato |
 | `revisor-ux` | Heurísticas de Nielsen, WCAG 2.2 AA, responsividade e texto | Não |
@@ -105,6 +108,8 @@ faturamento") ou use os comandos acima.
 | `entrevistador-tecnico` | Simula entrevistas técnicas e avalia | Arquivos temporários |
 | `mentor-de-carreira` | Plano de estudos, crescimento de nível, empregabilidade | Não |
 | `lider-tecnico` | Feedback, 1:1, delegação, conflitos, dívida técnica com o negócio | Não |
+| `mapeador-de-divida-tecnica` | Cruza churn do git com complexidade e testes e devolve o backlog de dívida priorizado | Só `docs/qualidade/divida-tecnica.md` |
+| `facilitador-de-retrospectiva` | Roteiro nas cinco fases, dados do ciclo, ações com dono e prazo | Só `docs/retrospectivas/` |
 
 ### UI/UX
 
@@ -159,7 +164,7 @@ instalação sem pedido.
 
 ### Modelo sugerido
 
-Os agentes usam `model: inherit`. Use Opus com esforço alto em `arquiteto`,
+Os agentes usam `model: inherit`, exceto `mapeador-de-divida-tecnica` (`opus`, raciocina sobre o repositório inteiro) e `facilitador-de-retrospectiva` (`sonnet`). Use Opus com esforço alto em `arquiteto`,
 `arquiteto-aws`, `revisor-de-seguranca`, `especialista-legado`,
 `otimizador-de-performance`, `doc-seletor`, `doc-requisitos`,
 `doc-arquitetura-c4`, `doc-seguranca`, `teste-seletor`, `teste-integracao`,

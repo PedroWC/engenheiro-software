@@ -88,4 +88,4 @@ Resumos com palavras próprias. As obras têm direitos autorais e não devem ser
 - *Aplicações web real time com Node.js* (Casa do Código). Event loop, WebSockets e aplicações em tempo real.
 - Para Oracle no Node, não há livro no acervo: use a documentação oficial do `node-oracledb`.
 
-Skills relacionadas: `api-rest`, `design-patterns`, `tdd`, `modelagem-oracle`.
+Skills relacionadas: `api-rest`, `design-patterns`, `tdd`, `modelagem-oracle`, `tempo-real`.

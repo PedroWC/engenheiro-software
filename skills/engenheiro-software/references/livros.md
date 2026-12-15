@@ -25,7 +25,7 @@ frase curta com a fonte.
 | *Domain-Driven Design Referência - Sumário de Padrões e Definições* | Eric Evans | Entidades, value objects, agregados, contextos |
 | *Domain Driven Design Rapido* | (resumo de Evans) | Visão rápida de DDD |
 | *DSL - Quebre a barreira entre desenvolvimento e negócios* | Casa do Código | Linguagens específicas de domínio |
-| *SOA Aplicado - Integrando com web services e além* | Casa do Código | Integração entre serviços |
+| *SOA Aplicado - Integrando com web services e além* | Casa do Código | Integração entre serviços, mensageria e SOAP (skill `integracao-e-mensageria`) |
 
 ## Padrões de projeto
 
@@ -56,7 +56,8 @@ frase curta com a fonte.
 | *Guia prático de TypeScript - Melhore suas aplicações JavaScript* | Casa do Código | Tipos, classes, interfaces, generics |
 | *Construindo API REST com Node JS* | Casa do Código | APIs REST em Node |
 | *Canivete suico do desenvolvedor Node* | Casa do Código | Ecossistema e ferramentas Node |
-| *Aplicações web real time com Node-js* | Casa do Código | WebSockets, tempo real |
+| *Aplicações web real time com Node-js* | Casa do Código | WebSockets, tempo real (skill `tempo-real`) |
+| *Oauth 2.0 Proteja Suas Aplicacoes Com O Spring Security Oauth2* | Casa do Código | Fluxos OAuth 2.0 e tokens (skill `autenticacao-e-autorizacao`) |
 | *REST - Construa API's inteligentes de maneira simples* | Casa do Código | Design de APIs REST |
 
 ## Entrega e operação
@@ -67,6 +68,16 @@ frase curta com a fonte.
 | *DevOps na Prática - Entrega de Software Confiável e Automatizada* | Casa do Código | Automação e infraestrutura |
 | *Containers com Docker - Do desenvolvimento à produção* | Casa do Código | Docker |
 | *Controlando Versões com Git e GitHub* | Casa do Código | Git |
+
+## Processo, XP e time
+
+| Livro | Autor | Use para |
+|---|---|---|
+| *Extreme Programming Explained - Embrace Change* | Kent Beck | Valores e práticas de XP (skill `praticas-xp`) |
+| *eXtreme Programming - Práticas para o dia a dia no desenvolvimento ágil de software* | Casa do Código | XP aplicado, em português |
+| *Clean Agile - Back to Basics* | Robert C. Martin | Práticas técnicas do ágil original |
+| *Agile Retrospectives - Making Good Teams Great* | Esther Derby e Diana Larsen | Retrospectivas (agente `facilitador-de-retrospectiva`) |
+| *Sprint* | Jake Knapp | Design sprint (comando `/design-sprint`) |
 
 ## Observações
 
